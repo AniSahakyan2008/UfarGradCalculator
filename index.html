@@ -1,0 +1,329 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f7f5">
+  <title>Semester Grade Calculator</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #17231e;
+      background: #f4f7f5;
+      font-synthesis: none;
+      --green: #15734c;
+      --green-soft: #e7f4ec;
+      --muted: #68756f;
+      --line: #e2e9e5;
+      --blue: #eaf2ff;
+      --yellow: #fff6d8;
+      --gray: #f0f2f1;
+      --orange: #fff0e4;
+      --red: #b42332;
+      --red-soft: #fff0f0;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-width: 320px; background: #f4f7f5; }
+    button, input { font: inherit; }
+    .topbar { background: #fff; border-bottom: 1px solid var(--line); }
+    .topbar-inner, main { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
+    .topbar-inner { height: 66px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: flex; align-items: center; gap: 11px; font-weight: 750; letter-spacing: -.025em; }
+    .brand-mark { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 10px; color: white; background: var(--green); font-size: 19px; }
+    .saved { color: var(--muted); font-size: 13px; }
+    main { padding: 38px 0 64px; }
+    .hero { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 25px; }
+    .eyebrow { color: var(--green); font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    h1 { margin: 8px 0 8px; font-size: clamp(29px, 4vw, 42px); letter-spacing: -.045em; line-height: 1.1; }
+    .subtitle { max-width: 700px; margin: 0; color: var(--muted); line-height: 1.6; }
+    .reset-button { flex: 0 0 auto; padding: 10px 14px; border: 1px solid #d5dfd9; border-radius: 9px; background: #fff; color: #33423a; cursor: pointer; font-weight: 650; }
+    .reset-button:hover { background: #f8faf9; }
+    .rule { display: flex; gap: 13px; align-items: flex-start; margin: 0 0 22px; padding: 15px 17px; border: 1px solid #f1c9ca; border-radius: 12px; background: #fff7f6; color: #7d242b; line-height: 1.5; }
+    .rule > div { min-width: 0; flex: 1; }
+    .rule strong { color: #721d24; }
+    .rule-icon { font-size: 18px; line-height: 1.4; flex: 0 0 auto; }
+    .js-fallback { margin: 0 0 18px; padding: 15px 17px; border: 1px solid #f1c9ca; border-radius: 12px; background: #fff7f6; color: #7d242b; line-height: 1.5; }
+    .metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 22px; }
+    .metric { padding: 17px 18px; border: 1px solid var(--line); border-radius: 13px; background: #fff; }
+    .metric-label { color: var(--muted); font-size: 13px; font-weight: 600; }
+    .metric-value { margin-top: 8px; font-size: 25px; font-weight: 760; letter-spacing: -.04em; }
+    .metric-sub { margin-top: 4px; color: var(--muted); font-size: 12px; }
+    .progress-card, .decision-card, .semester-card { border: 1px solid var(--line); border-radius: 15px; background: #fff; }
+    .progress-card { padding: 19px 21px; margin-bottom: 22px; }
+    .progress-head { display: flex; justify-content: space-between; gap: 16px; margin-bottom: 11px; font-size: 14px; }
+    .progress-head strong { font-weight: 720; }
+    .progress-head span { color: var(--muted); }
+    .progress-track { height: 9px; overflow: hidden; border-radius: 99px; background: #edf1ee; }
+    .progress-fill { width: 0; height: 100%; border-radius: inherit; background: var(--green); transition: width .2s ease; }
+    .decision-card { padding: 22px; margin-bottom: 28px; border-left: 5px solid #9aa59f; }
+    .decision-card[data-result="PASS"] { border-left-color: var(--green); }
+    .decision-card[data-result="FAIL"] { border-left-color: var(--red); }
+    .decision-top { display: flex; align-items: center; gap: 12px; }
+    .decision-badge { padding: 6px 10px; border-radius: 999px; background: #edf0ee; color: #55625b; font-size: 12px; font-weight: 800; letter-spacing: .04em; }
+    [data-result="PASS"] .decision-badge { background: var(--green-soft); color: var(--green); }
+    [data-result="FAIL"] .decision-badge { background: var(--red-soft); color: var(--red); }
+    .decision-title { margin: 0; font-size: 19px; letter-spacing: -.025em; }
+    .decision-text { margin: 10px 0 0; color: var(--muted); line-height: 1.55; }
+    .decision-lists { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+    .issue-list { margin: 0; padding: 12px 14px; border-radius: 10px; background: var(--red-soft); color: #8d2630; font-size: 13px; line-height: 1.6; }
+    .pending-list { margin: 0; padding: 12px 14px; border-radius: 10px; background: #f3f5f4; color: #53615a; font-size: 13px; line-height: 1.6; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin: 32px 0 14px; }
+    .section-heading h2 { margin: 0; font-size: 22px; letter-spacing: -.035em; }
+    .section-heading p { margin: 5px 0 0; color: var(--muted); font-size: 13px; }
+    .semesters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
+    .semester-card { overflow: hidden; }
+    .semester-head { display: flex; justify-content: space-between; gap: 10px; align-items: center; padding: 17px 18px; background: var(--green); color: white; }
+    .semester-head h3 { margin: 0; font-size: 17px; }
+    .semester-average { text-align: right; }
+    .semester-average strong { display: block; font-size: 20px; }
+    .semester-average span { opacity: .8; font-size: 11px; }
+    .semester-meta { display: flex; justify-content: space-between; gap: 8px; padding: 11px 18px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+    .blocks { padding: 14px; }
+    .block { overflow: hidden; margin-bottom: 12px; border: 1px solid var(--line); border-radius: 11px; }
+    .block:last-child { margin-bottom: 0; }
+    .block-head { display: flex; justify-content: space-between; gap: 10px; align-items: center; padding: 10px 12px; font-size: 12px; }
+    .block-title { font-weight: 750; }
+    .block-average { color: #516057; white-space: nowrap; }
+    .block-blue .block-head { background: var(--blue); }
+    .block-yellow .block-head { background: var(--yellow); }
+    .block-gray .block-head { background: var(--gray); }
+    .block-orange .block-head { background: var(--orange); }
+    .subject-row { display: grid; grid-template-columns: minmax(0, 1fr) 54px 84px 58px; gap: 7px; align-items: center; padding: 10px 11px; border-top: 1px solid #edf0ee; }
+    .subject-name { min-width: 0; font-size: 13px; line-height: 1.35; }
+    .subject-coef { color: var(--muted); font-size: 11px; text-align: right; }
+    .subject-percent { color: #516057; font-size: 11px; text-align: center; font-variant-numeric: tabular-nums; }
+    .grade-input { width: 100%; min-width: 0; padding: 7px 8px; border: 1px solid #dce4df; border-radius: 7px; color: #17231e; background: #fff; text-align: center; }
+    .grade-input:focus { outline: 2px solid #a6d8bd; border-color: var(--green); }
+    .grade-input[aria-invalid="true"] { border-color: var(--red); background: #fff6f6; }
+    .subject-status { grid-column: 1 / -1; display: none; margin-top: -5px; font-size: 11px; }
+    .subject-row.status-fail { background: #fff9f9; }
+    .subject-row.status-fail .subject-name { color: #922b34; font-weight: 650; }
+    .subject-row.status-fail .subject-status { display: block; color: var(--red); }
+    .subject-row.status-pass .subject-status { display: block; color: var(--green); }
+    .subject-row.status-pending .subject-status { display: block; color: #7c8982; }
+    .table-head { display: grid; grid-template-columns: minmax(0, 1fr) 54px 84px 58px; gap: 7px; padding: 0 11px 8px; color: #76827c; font-size: 10px; font-weight: 750; letter-spacing: .06em; text-transform: uppercase; }
+    .table-head span:nth-child(n+2) { text-align: center; }
+    .storage-warning { display: none; margin-top: 10px; color: #a4262f; font-size: 12px; }
+    .footer-note { margin-top: 26px; color: var(--muted); font-size: 12px; line-height: 1.6; }
+    @media (max-width: 850px) {
+      .semesters { grid-template-columns: 1fr; }
+      .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 560px) {
+      .topbar-inner, main { width: min(1180px, calc(100% - 24px)); }
+      main { padding-top: 27px; }
+      .topbar-inner { height: 58px; }
+      .hero { align-items: flex-start; flex-direction: column; }
+      .reset-button { align-self: flex-start; }
+      .metrics { gap: 9px; }
+      .metric { padding: 13px; }
+      .metric-value { font-size: 21px; }
+      .decision-card { padding: 17px; }
+      .decision-lists { grid-template-columns: 1fr; }
+      .section-heading { align-items: flex-start; flex-direction: column; }
+      .subject-row, .table-head { grid-template-columns: minmax(0, 1fr) 46px 68px 49px; gap: 4px; }
+      .subject-row { padding: 9px 8px; }
+      .table-head { padding-right: 8px; padding-left: 8px; }
+      .grade-input { padding: 7px 4px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">∑</span><span>Semester Grade Calculator</span></div>
+      <span class="saved" id="save-status" aria-live="polite">Saved on this device</span>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Academic progress · Year 1</div>
+        <h1>Your semester overview</h1>
+        <p class="subtitle">Enter your grades as they become available. Weighted averages and your academic standing update automatically.</p>
+      </div>
+      <button class="reset-button" id="reset-grades" type="button">Clear all grades</button>
+    </section>
+
+    <aside class="rule" aria-label="Mandatory passing rule">
+      <span class="rule-icon" aria-hidden="true">!</span>
+      <div><strong>Every subject requires at least 10/20 to pass.</strong> A strong average cannot make up for a grade below 10. Any failed subject means your overall decision is FAIL.</div>
+    </aside>
+    <noscript>
+      <aside class="js-fallback" role="alert"><strong>JavaScript is required.</strong> Enable JavaScript in your browser, then reload this page to enter grades and see averages.</aside>
+    </noscript>
+
+
+    <section class="progress-card" aria-label="Grade entry progress">
+      <div class="progress-head"><strong>Evaluation progress</strong><span id="progress-label">0 of 18 subjects evaluated</span></div>
+      <div class="progress-track" role="progressbar" aria-label="Subjects evaluated" aria-valuemin="0" aria-valuemax="18" aria-valuenow="0" id="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+    </section>
+
+    <section class="decision-card" id="decision-card" data-result="PENDING" aria-live="polite">
+      <div class="decision-top"><span class="decision-badge" id="decision-badge">PENDING</span><h2 class="decision-title" id="decision-title">Your final decision is pending</h2></div>
+      <p class="decision-text" id="decision-text">Enter grades for all subjects. You need at least 10/20 in every subject to pass. The academic average is shown separately from your pass/fail status.</p>
+      <div class="decision-lists" id="decision-lists"></div>
+    </section>
+
+    <div class="section-heading"><div><h2>Semester grades</h2><p>Block and semester averages are weighted by ECTS. Unentered grades are excluded until evaluated.</p></div></div>
+    <div class="js-fallback" id="js-fallback" role="alert" hidden><strong>Grade entry did not load.</strong> If this message stays visible, enable JavaScript and reload the page. You can also open <code>SemesterGradeCalculator.html</code> directly in your browser; no C# compiler is needed.</div>
+    <div class="semesters" id="semesters"></div>
+    <p class="footer-note">Grades are saved in this browser on this device. Semester and annual averages include only evaluated subjects; the annual average appears only after all 18 subject grades are entered. A grade of exactly 10/20 is a pass. The original name of the A2 3-ECTS subject was not included in the supplied details, so it is identified as a placeholder.</p>
+    <p class="footer-note"><a href="/ai-assistance.html">About the AI assistance used for this project</a></p>
+    <div class="storage-warning" id="storage-warning" role="alert"></div>
+  </main>
+
+  <script type="module">
+    import { calculateSubjectPercentage, calculateWeightedAverage, getAcademicStatus, getSubjectStatus, MAX_GRADE } from "./grade-calculations.js";
+
+    const semesters = [
+      {
+        id: "A1", title: "Semester A1", blocks: [
+          { id: 1, title: "Block 1 · Mathematics & related", style: "blue", coefficient: 13, subjects: [["mathematics-1", "Mathematics 1", 6], ["analytic-geometry", "Analytic Geometry and Algebra", 4], ["descriptive-statistics", "Descriptive Statistics", 3]] },
+          { id: 2, title: "Block 2 · Informatics", style: "yellow", coefficient: 8, subjects: [["applied-informatics", "Applied Informatics", 4], ["generative-ai", "Generative AI: Creativity and Practical Tools", 1], ["becoming-student", "Becoming a Student", 3]] },
+          { id: 3, title: "Block 3 · French", style: "gray", coefficient: 5, subjects: [["french-a1", "French", 5]] },
+          { id: 4, title: "Block 4 · English & elective", style: "orange", coefficient: 4, subjects: [["english-a1", "English", 3], ["elective-a1", "Elective", 1]] }
+        ]
+      },
+      {
+        id: "A2", title: "Semester A2", blocks: [
+          { id: 5, title: "Block 5 · Mathematics & related", style: "blue", coefficient: 13, subjects: [["mathematics-2", "Mathematics 2", 6], ["probability-theory", "Probability Theory", 3], ["discrete-mathematics", "Discrete Mathematics", 4]] },
+          { id: 6, title: "Block 6 · Informatics", style: "yellow", coefficient: 8, subjects: [["applied-informatics-python", "Applied Informatics (Python)", 4], ["low-code", "Low-Code/No-Code Programming", 1], ["a2-third-subject", "A2 3-ECTS subject (name not provided)", 3]] },
+          { id: 7, title: "Block 7 · French", style: "gray", coefficient: 5, subjects: [["french-a2", "French", 5]] },
+          { id: 8, title: "Block 8 · English & elective", style: "orange", coefficient: 4, subjects: [["english-a2", "English", 3], ["elective-a2", "Elective", 1]] }
+        ]
+      }
+    ];
+    const storageKey = "semester-grade-calculator-v1";
+    const subjectList = semesters.flatMap(semester => semester.blocks.flatMap(block => block.subjects.map(subject => ({ id: subject[0], name: subject[1], ects: subject[2], semester: semester.id }))));
+    const totalEcts = semesters.reduce((sum, semester) => sum + semester.blocks.reduce((blockSum, block) => blockSum + block.coefficient, 0), 0);
+    let storageAvailable = true;
+    let grades = loadGrades();
+
+    function loadGrades() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(storageKey) || "{}");
+        if (!saved || typeof saved !== "object" || Array.isArray(saved)) return {};
+        return Object.fromEntries(Object.entries(saved).filter(([id, value]) => subjectList.some(subject => subject.id === id) && typeof value === "number" && Number.isFinite(value) && value >= 0 && value <= MAX_GRADE));
+      } catch (error) {
+        storageAvailable = false;
+        return {};
+      }
+    }
+
+    function format(value) {
+      return Number.isFinite(value) ? value.toFixed(2) : "—";
+    }
+
+    function formatAverage(value) {
+      return value === null
+        ? "—"
+        : `${format(value)} / ${MAX_GRADE} · ${format(calculateSubjectPercentage(value))}%`;
+    }
+
+    function getBlockMetrics(block) {
+      const subjects = block.subjects.map(([id, name, ects]) => ({ id, name, ects }));
+      const evaluated = subjects.filter(subject => Number.isFinite(grades[subject.id]));
+      const evaluatedEcts = evaluated.reduce((sum, subject) => sum + subject.ects, 0);
+      const average = calculateWeightedAverage(evaluated.map(subject => ({
+        value: grades[subject.id],
+        weight: subject.ects
+      })));
+
+      return { average, evaluatedEcts, coefficient: block.coefficient };
+    }
+
+    function renderSummary() {
+      const evaluated = subjectList.filter(subject => Number.isFinite(grades[subject.id]));
+      const failed = subjectList.filter(subject => statusFor(subject) === "fail");
+      const pending = subjectList.filter(subject => statusFor(subject) === "pending");
+      const passed = subjectList.filter(subject => statusFor(subject) === "pass");
+      const completedCredits = passed.reduce((sum, subject) => sum + subject.ects, 0);
+      const academicMetrics = getAcademicMetrics();
+      const currentAverage = academicMetrics.average;
+      const fullyEvaluated = pending.length === 0;
+      const annual = fullyEvaluated ? currentAverage : null;
+
+      document.getElementById("annual-average").textContent = formatAverage(annual);
+      document.getElementById("annual-caption").textContent = annual === null ? `${pending.length} subject${pending.length === 1 ? "" : "s"} still pending` : `All ${academicMetrics.evaluatedEcts}/${totalEcts} ECTS evaluated`;
+      document.getElementById("ects-completed").textContent = `${completedCredits} / ${totalEcts}`;
+      document.getElementById("average-difference").textContent = currentAverage === null ? "—" : `${currentAverage - 10 >= 0 ? "+" : ""}${format(currentAverage - 10)} pts`;
+      document.getElementById("subject-counts").textContent = `${passed.length} · ${failed.length} · ${pending.length}`;
+      document.getElementById("progress-label").textContent = `${evaluated.length} of ${subjectList.length} subjects evaluated`;
+      document.getElementById("progress-fill").style.width = `${evaluated.length / subjectList.length * 100}%`;
+      const progress = document.getElementById("progress-bar");
+      progress.setAttribute("aria-valuemax", subjectList.length);
+      progress.setAttribute("aria-valuenow", evaluated.length);
+
+      const result = getAcademicStatus(subjectList, grades);
+      const card = document.getElementById("decision-card");
+      card.dataset.result = result;
+      document.getElementById("decision-badge").textContent = result;
+      document.getElementById("decision-title").textContent = result === "FAIL" ? "You have one or more subjects to improve" : result === "PASS" ? "You passed every subject" : "Your final decision is pending";
+      const averageSummary = currentAverage === null
+        ? "No grades have been entered yet."
+        : `${fullyEvaluated ? "Final" : "Current"} weighted academic average: ${formatAverage(currentAverage)} (${evaluated.length} of ${subjectList.length} subjects evaluated).`;
+      const statusSummary = result === "FAIL"
+        ? "Overall status: FAIL. Every individual subject must be at least 10/20; a high average cannot compensate for a failed subject."
+        : result === "PASS"
+          ? "Overall status: PASS. All required grades are entered and every subject meets the 10/20 minimum."
+          : "Overall status: INCOMPLETE. Enter a grade for every subject; all must be at least 10/20 to pass.";
+      document.getElementById("decision-text").textContent = `${averageSummary} ${statusSummary}`;
+      const lists = document.getElementById("decision-lists");
+      const failedHtml = failed.length ? `<ul class="issue-list"><strong>Needs improvement (${failed.length})</strong>${failed.map(subject => `<li>${subject.name} · Semester ${subject.semester} · ${format(grades[subject.id])}/20</li>`).join("")}</ul>` : "";
+      const pendingHtml = pending.length && (failed.length || evaluated.length) ? `<ul class="pending-list"><strong>Still pending (${pending.length})</strong>${pending.map(subject => `<li>${subject.name} · Semester ${subject.semester}</li>`).join("")}</ul>` : "";
+      lists.innerHTML = failedHtml + pendingHtml;
+      document.getElementById("storage-warning").style.display = storageAvailable ? "none" : "block";
+      document.getElementById("storage-warning").textContent = storageAvailable ? "" : "Browser storage is unavailable. Grades entered in this session may not remain after you close or refresh the page.";
+      document.getElementById("save-status").textContent = storageAvailable ? "Saved on this device" : "Saving unavailable";
+    }
+
+    document.getElementById("semesters").addEventListener("input", event => {
+      const input = event.target;
+      if (!(input instanceof HTMLInputElement) || !input.matches(".grade-input")) return;
+      const id = input.dataset.subject;
+      if (!subjectList.some(subject => subject.id === id)) return;
+      if (input.value === "") {
+        delete grades[id];
+        input.setAttribute("aria-invalid", "false");
+        persist();
+        return;
+      }
+      const grade = input.valueAsNumber;
+      if (!input.validity.valid || !Number.isFinite(grade) || grade < 0 || grade > MAX_GRADE) {
+        delete grades[id];
+        input.setAttribute("aria-invalid", "true");
+        persist();
+        input.setAttribute("aria-invalid", "true");
+        document.getElementById("save-status").textContent = `Grade must be between 0 and ${MAX_GRADE}`;
+        return;
+      }
+      input.setAttribute("aria-invalid", "false");
+      grades[id] = grade;
+      persist();
+    });
+
+    document.getElementById("reset-grades").addEventListener("click", () => {
+      if (!window.confirm("Clear every saved grade for both semesters?")) return;
+      grades = {};
+      render();
+      persist();
+    });
+
+    try {
+      render();
+    } catch (error) {
+      const fallback = document.getElementById("js-fallback");
+      if (fallback) {
+        const heading = document.createElement("strong");
+        heading.textContent = "Grade entry failed to start. ";
+        const detail = error instanceof Error ? error.message : String(error);
+        fallback.replaceChildren(heading, document.createTextNode(detail));
+        fallback.hidden = false;
+      }
+      console.error("Grade calculator initialization failed.", error);
+    }
+  </script>
+</body>
+</html>
