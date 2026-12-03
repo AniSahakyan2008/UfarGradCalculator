@@ -39,7 +39,8 @@
       .topbar-inner { min-height: 58px; }
       main { padding-top: 32px; }
       .card { padding: 18px; }
-
+      dl { grid-template-columns: 1fr; gap: 5px; }
+      dd { margin-bottom: 11px; }
     }
   </style>
 </head>
@@ -55,7 +56,17 @@
     <h1>AI assistance</h1>
     <p class="intro">This page explains which AI tool was used while working on the semester grade calculator and what role it played.</p>
 
-
+    <section class="card" aria-labelledby="tools-title">
+      <h2 id="tools-title">Tools used</h2>
+      <dl>
+        <dt>AI assistant</dt>
+        <dd>GitHub Copilot in Microsoft Visual Studio</dd>
+        <dt>Model for this session</dt>
+        <dd>GPT-6 Luna</dd>
+        <dt>Project technology</dt>
+        <dd>C# with ASP.NET Core, plus HTML, CSS, and JavaScript for the calculator webpage</dd>
+      </dl>
+    </section>
 
     <section class="card" aria-labelledby="role-title">
       <h2 id="role-title">How AI assisted</h2>
