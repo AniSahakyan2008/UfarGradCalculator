@@ -1,2 +1,6 @@
 var builder = WebApplication.CreateBuilder(args);
-builder.WebHost.UseUrls
+builder.WebHost.UseUrls("http://localhost:5080");
+
+app.UseStaticFiles();
+
+app.Run();
