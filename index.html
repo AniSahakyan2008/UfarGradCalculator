@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f4f7f5">
+  <title>Semester Grade Calculator</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand"><span class="brand-mark" aria-hidden="true">∑</span><span>Semester Grade Calculator</span></div>
+      <span class="saved" id="save-status" aria-live="polite">Saved on this device</span>
+    </div>
+  </header>
+  <main>
+    <section class="hero">
+      <div>
+        <div class="eyebrow">Academic progress · Year 1</div>
+        <h1>Your semester overview</h1>
+        <p class="subtitle">Enter your grades as they become available. Weighted averages and your academic standing update automatically.</p>
+      </div>
+      <button class="reset-button" id="reset-grades" type="button">Clear all grades</button>
+    </section>
+
+    <aside class="rule" aria-label="Mandatory passing rule">
+      <span class="rule-icon" aria-hidden="true">!</span>
+      <div><strong>Every subject requires at least 10/20 to pass.</strong> A strong average cannot make up for a grade below 10. Any failed subject means your overall decision is FAIL.</div>
+    </aside>
+    <noscript>
+      <aside class="js-fallback" role="alert"><strong>JavaScript is required.</strong> Enable JavaScript in your browser, then reload this page to enter grades and see averages.</aside>
+    </noscript>
+
+    <section class="metrics" aria-label="Academic summary">
+      <article class="metric"><div class="metric-label">Annual average</div><div class="metric-value" id="annual-average">—</div><div class="metric-sub" id="annual-caption">Available when all grades are entered</div></article>
+      <article class="metric"><div class="metric-label">ECTS completed</div><div class="metric-value" id="ects-completed">0 / 60</div><div class="metric-sub">Credits from passed subjects</div></article>
+      <article class="metric"><div class="metric-label">Average vs minimum</div><div class="metric-value" id="average-difference">—</div><div class="metric-sub">Current evaluated average compared with 10/20</div></article>
+      <article class="metric"><div class="metric-label">Subject results</div><div class="metric-value" id="subject-counts">0 · 0 · 18</div><div class="metric-sub">Passed · failed · pending</div></article>
+    </section>
+
+    <section class="progress-card" aria-label="Grade entry progress">
+      <div class="progress-head"><strong>Evaluation progress</strong><span id="progress-label">0 of 18 subjects evaluated</span></div>
+      <div class="progress-track" role="progressbar" aria-label="Subjects evaluated" aria-valuemin="0" aria-valuemax="18" aria-valuenow="0" id="progress-bar"><div class="progress-fill" id="progress-fill"></div></div>
+    </section>
+
+    <section class="decision-card" id="decision-card" data-result="PENDING" aria-live="polite">
+      <div class="decision-top"><span class="decision-badge" id="decision-badge">PENDING</span><h2 class="decision-title" id="decision-title">Your final decision is pending</h2></div>
+      <p class="decision-text" id="decision-text">Enter grades for all subjects. You need at least 10/20 in every subject to pass.</p>
+      <div class="decision-lists" id="decision-lists"></div>
+    </section>
+
+    <div class="section-heading"><div><h2>Semester grades</h2><p>Block and semester averages are weighted by ECTS. Unentered grades are excluded until evaluated.</p></div></div>
+    <div class="js-fallback" id="js-fallback" role="alert" hidden><strong>Grade entry did not load.</strong> If this message stays visible, enable JavaScript and reload the page. You can also open <code>SemesterGradeCalculator.html</code> directly in your browser; no C# compiler is needed.</div>
+    <div class="semesters" id="semesters"></div>
+    <p class="footer-note">Grades are saved in this browser on this device. Semester and annual averages include only evaluated subjects; the annual average appears only after all 18 subject grades are entered. A grade of exactly 10/20 is a pass. The original name of the A2 3-ECTS subject was not included in the supplied details, so it is identified as a placeholder.</p>
+    <div class="storage-warning" id="storage-warning" role="alert"></div>
+    <p class="footer-note"><a href="ai-assistance.html">About the AI assistance used for this project</a></p>
+  </main>
+  <script src="grade-calculator.js"></script>
+</body>
+</html>
