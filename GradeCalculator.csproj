@@ -1,3 +1,8 @@
 <Project Sdk="Microsoft.NET.Sdk.Web">
 
+  <ItemGroup>
+    <Compile Remove="GradeCalculator_GitHub_Ready1/**/*.cs" />
+  </ItemGroup>
+
+</P
 </Project>
