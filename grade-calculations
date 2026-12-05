@@ -6,9 +6,6 @@ export function calculateSubjectPercentage(grade) {
     return null;
   }
 
-  return (grade / MAX_GRADE) * 100;
-}
-
 export function calculateWeightedAverage(items) {
   const validItems = items.filter(item =>
     Number.isFinite(item.value) && Number.isFinite(item.weight) && item.weight > 0);
@@ -25,11 +22,6 @@ export function calculateWeightedAverage(items) {
   const weightedTotal = validItems.reduce((sum, item) => sum + item.value * item.weight, 0);
   return Number.isFinite(weightedTotal) ? weightedTotal / totalWeight : null;
 }
-
-export function getSubjectStatus(grade) {
-  if (!Number.isFinite(grade) || grade < 0 || grade > MAX_GRADE) {
-    return "pending";
-  }
 
   return grade >= PASSING_GRADE ? "pass" : "fail";
 }
