@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Grade Calculator Calculation Tests</title>
 </head>
-<body>
+<body> 
   <h1>Grade Calculator automated tests</h1>
   <p id="status">Tests are running in Chrome…</p>
   <ol id="results"></ol>
