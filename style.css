@@ -1,0 +1,122 @@
+
+    :root {
+      color-scheme: light;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #17231e;
+      background: #f4f7f5;
+      font-synthesis: none;
+      --green: #15734c;
+      --green-soft: #e7f4ec;
+      --muted: #68756f;
+      --line: #e2e9e5;
+      --blue: #eaf2ff;
+      --yellow: #fff6d8;
+      --gray: #f0f2f1;
+      --orange: #fff0e4;
+      --red: #b42332;
+      --red-soft: #fff0f0;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-width: 320px; background: #f4f7f5; }
+    button, input { font: inherit; }
+    .topbar { background: #fff; border-bottom: 1px solid var(--line); }
+    .topbar-inner, main { width: min(1180px, calc(100% - 40px)); margin: 0 auto; }
+    .topbar-inner { height: 66px; display: flex; align-items: center; justify-content: space-between; }
+    .brand { display: flex; align-items: center; gap: 11px; font-weight: 750; letter-spacing: -.025em; }
+    .brand-mark { width: 34px; height: 34px; display: grid; place-items: center; border-radius: 10px; color: white; background: var(--green); font-size: 19px; }
+    .saved { color: var(--muted); font-size: 13px; }
+    main { padding: 38px 0 64px; }
+    .hero { display: flex; align-items: flex-end; justify-content: space-between; gap: 24px; margin-bottom: 25px; }
+    .eyebrow { color: var(--green); font-size: 12px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; }
+    h1 { margin: 8px 0 8px; font-size: clamp(29px, 4vw, 42px); letter-spacing: -.045em; line-height: 1.1; }
+    .subtitle { max-width: 700px; margin: 0; color: var(--muted); line-height: 1.6; }
+    .reset-button { flex: 0 0 auto; padding: 10px 14px; border: 1px solid #d5dfd9; border-radius: 9px; background: #fff; color: #33423a; cursor: pointer; font-weight: 650; }
+    .reset-button:hover { background: #f8faf9; }
+    .rule { display: flex; gap: 13px; align-items: flex-start; margin: 0 0 22px; padding: 15px 17px; border: 1px solid #f1c9ca; border-radius: 12px; background: #fff7f6; color: #7d242b; line-height: 1.5; }
+    .rule > div { min-width: 0; flex: 1; }
+    .rule strong { color: #721d24; }
+    .rule-icon { font-size: 18px; line-height: 1.4; flex: 0 0 auto; }
+    .js-fallback { margin: 0 0 18px; padding: 15px 17px; border: 1px solid #f1c9ca; border-radius: 12px; background: #fff7f6; color: #7d242b; line-height: 1.5; }
+    .metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; margin-bottom: 22px; }
+    .metric { padding: 17px 18px; border: 1px solid var(--line); border-radius: 13px; background: #fff; }
+    .metric-label { color: var(--muted); font-size: 13px; font-weight: 600; }
+    .metric-value { margin-top: 8px; font-size: 25px; font-weight: 760; letter-spacing: -.04em; }
+    .metric-sub { margin-top: 4px; color: var(--muted); font-size: 12px; }
+    .progress-card, .decision-card, .semester-card { border: 1px solid var(--line); border-radius: 15px; background: #fff; }
+    .progress-card { padding: 19px 21px; margin-bottom: 22px; }
+    .progress-head { display: flex; justify-content: space-between; gap: 16px; margin-bottom: 11px; font-size: 14px; }
+    .progress-head strong { font-weight: 720; }
+    .progress-head span { color: var(--muted); }
+    .progress-track { height: 9px; overflow: hidden; border-radius: 99px; background: #edf1ee; }
+    .progress-fill { width: 0; height: 100%; border-radius: inherit; background: var(--green); transition: width .2s ease; }
+    .decision-card { padding: 22px; margin-bottom: 28px; border-left: 5px solid #9aa59f; }
+    .decision-card[data-result="PASS"] { border-left-color: var(--green); }
+    .decision-card[data-result="FAIL"] { border-left-color: var(--red); }
+    .decision-top { display: flex; align-items: center; gap: 12px; }
+    .decision-badge { padding: 6px 10px; border-radius: 999px; background: #edf0ee; color: #55625b; font-size: 12px; font-weight: 800; letter-spacing: .04em; }
+    [data-result="PASS"] .decision-badge { background: var(--green-soft); color: var(--green); }
+    [data-result="FAIL"] .decision-badge { background: var(--red-soft); color: var(--red); }
+    .decision-title { margin: 0; font-size: 19px; letter-spacing: -.025em; }
+    .decision-text { margin: 10px 0 0; color: var(--muted); line-height: 1.55; }
+    .decision-lists { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; margin-top: 14px; }
+    .issue-list { margin: 0; padding: 12px 14px; border-radius: 10px; background: var(--red-soft); color: #8d2630; font-size: 13px; line-height: 1.6; }
+    .pending-list { margin: 0; padding: 12px 14px; border-radius: 10px; background: #f3f5f4; color: #53615a; font-size: 13px; line-height: 1.6; }
+    .section-heading { display: flex; align-items: end; justify-content: space-between; gap: 16px; margin: 32px 0 14px; }
+    .section-heading h2 { margin: 0; font-size: 22px; letter-spacing: -.035em; }
+    .section-heading p { margin: 5px 0 0; color: var(--muted); font-size: 13px; }
+    .semesters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: start; }
+    .semester-card { overflow: hidden; }
+    .semester-head { display: flex; justify-content: space-between; gap: 10px; align-items: center; padding: 17px 18px; background: var(--green); color: white; }
+    .semester-head h3 { margin: 0; font-size: 17px; }
+    .semester-average { text-align: right; }
+    .semester-average strong { display: block; font-size: 20px; }
+    .semester-average span { opacity: .8; font-size: 11px; }
+    .semester-meta { display: flex; justify-content: space-between; gap: 8px; padding: 11px 18px; border-bottom: 1px solid var(--line); color: var(--muted); font-size: 12px; }
+    .blocks { padding: 14px; }
+    .block { overflow: hidden; margin-bottom: 12px; border: 1px solid var(--line); border-radius: 11px; }
+    .block:last-child { margin-bottom: 0; }
+    .block-head { display: flex; justify-content: space-between; gap: 10px; align-items: center; padding: 10px 12px; font-size: 12px; }
+    .block-title { font-weight: 750; }
+    .block-average { color: #516057; white-space: nowrap; }
+    .block-blue .block-head { background: var(--blue); }
+    .block-yellow .block-head { background: var(--yellow); }
+    .block-gray .block-head { background: var(--gray); }
+    .block-orange .block-head { background: var(--orange); }
+    .subject-row { display: grid; grid-template-columns: minmax(0, 1fr) 68px 104px; gap: 9px; align-items: center; padding: 10px 11px; border-top: 1px solid #edf0ee; }
+    .subject-name { min-width: 0; font-size: 13px; line-height: 1.35; }
+    .subject-coef { color: var(--muted); font-size: 11px; text-align: right; }
+    .grade-input { width: 100%; min-width: 0; padding: 7px 8px; border: 1px solid #dce4df; border-radius: 7px; color: #17231e; background: #fff; text-align: center; }
+    .grade-input:focus { outline: 2px solid #a6d8bd; border-color: var(--green); }
+    .grade-input[aria-invalid="true"] { border-color: var(--red); background: #fff6f6; }
+    .subject-status { grid-column: 1 / -1; display: none; margin-top: -5px; font-size: 11px; }
+    .subject-row.status-fail { background: #fff9f9; }
+    .subject-row.status-fail .subject-name { color: #922b34; font-weight: 650; }
+    .subject-row.status-fail .subject-status { display: block; color: var(--red); }
+    .subject-row.status-pass .subject-status { display: block; color: var(--green); }
+    .subject-row.status-pending .subject-status { display: block; color: #7c8982; }
+    .table-head { display: grid; grid-template-columns: minmax(0, 1fr) 68px 104px; gap: 9px; padding: 0 11px 8px; color: #76827c; font-size: 10px; font-weight: 750; letter-spacing: .06em; text-transform: uppercase; }
+    .table-head span:nth-child(2), .table-head span:nth-child(3) { text-align: center; }
+    .storage-warning { display: none; margin-top: 10px; color: #a4262f; font-size: 12px; }
+    .footer-note { margin-top: 26px; color: var(--muted); font-size: 12px; line-height: 1.6; }
+    @media (max-width: 850px) {
+      .semesters { grid-template-columns: 1fr; }
+      .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 560px) {
+      .topbar-inner, main { width: min(1180px, calc(100% - 24px)); }
+      main { padding-top: 27px; }
+      .topbar-inner { height: 58px; }
+      .hero { align-items: flex-start; flex-direction: column; }
+      .reset-button { align-self: flex-start; }
+      .metrics { gap: 9px; }
+      .metric { padding: 13px; }
+      .metric-value { font-size: 21px; }
+      .decision-card { padding: 17px; }
+      .decision-lists { grid-template-columns: 1fr; }
+      .section-heading { align-items: flex-start; flex-direction: column; }
+      .subject-row, .table-head { grid-template-columns: minmax(0, 1fr) 54px 84px; gap: 7px; }
+      .subject-row { padding: 9px 8px; }
+      .table-head { padding-right: 8px; padding-left: 8px; }
+      .grade-input { padding: 7px 4px; }
+    }
+  
