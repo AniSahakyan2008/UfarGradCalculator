@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Grade Calculator Calculation Tests</title>
+</head>
+<body> 
+  <h1>Grade Calculator automated tests</h1>
+  <p id="status">Tests are running in Chrome…</p>
+  <ol id="results"></ol>
+  <iframe id="calculator" title="Calculator integration test" hidden></iframe>
+  <script type="module">
+    import {
+      calculateSubjectPercentage,
+      calculateWeightedAverage,
+      getAcademicStatus,
+      getSubjectStatus
+    } from "./grade-calculations.js";
+
+    const results = document.getElementById("results");
+    let passedTests = 0;
+    let failedTests = 0;
+
+    function assert(condition, message) {
+      if (!condition) throw new Error(message);
+    }
+
+    function equal(actual, expected, message) {
+      assert(Object.is(actual, expected), `${message}; expected ${expected}, got ${actual}`);
+    }
+
+    function test(name, action) {
+      try {
+        action();
+        passedTests += 1;
+        results.insertAdjacentHTML("beforeend", `<li>PASS: ${name}</li>`);
+      } catch (error) {
+        failedTests += 1;
+        results.insertAdjacentHTML("beforeend", `<li>FAIL: ${name} — ${error.message}</li>`);
+      }
+    }  
+
+    const subjects = Array.from({ length: 18 }, (_, index) => ({ id: `subject-${index}`, ects: 1 }));
+    const gradeMap = values => Object.fromEntries(subjects.map((subject, index) => [subject.id, values[index]]));
+
+    test("8/20 gives an independent individual percentage of 40%", () => {
+      equal(calculateSubjectPercentage(8), 40, "subject percent");
+    });
+
+    test("Block 1 uses ECTS weights and produces 162/13 = 12.46/20 (62.31%)", () => {
+      const average = calculateWeightedAverage([
+        { value: 8, weight: 6 },
+        { value: 15, weight: 4 },
+        { value: 18, weight: 3 }
+      ]);
+      equal(average, 162 / 13, "weighted block average");
+      equal(Number(calculateSubjectPercentage(average).toFixed(2)), 62.31, "block percent");
+    });
+
+    test("one grade of 9 fails even when the average is greater than 10", () => {
+      const values = Array(18).fill(15);
+      values[0] = 9;
+      const grades = gradeMap(values);
+      equal(getAcademicStatus(subjects, grades), "FAIL", "academic status");
+      assert(calculateWeightedAverage(subjects.map(subject => ({ value: grades[subject.id], weight: 1 }))) > 10, "average should be greater than 10");
+    });
+
+    test("all grades of exactly 10 pass with a 10/20 average", () => {
+      const grades = gradeMap(Array(18).fill(10));
+      equal(getAcademicStatus(subjects, grades), "PASS", "academic status");
+      equal(calculateWeightedAverage(subjects.map(subject => ({ value: grades[subject.id], weight: 1 }))), 10, "average");
+      equal(getSubjectStatus(10), "pass", "individual status");
+    });
+
+    test("all maximum grades produce 20/20, 100%, and PASS", () => {
+      const grades = gradeMap(Array(18).fill(20));
+      equal(getAcademicStatus(subjects, grades), "PASS", "academic status");
+      equal(calculateWeightedAverage(subjects.map(subject => ({ value: grades[subject.id], weight: 1 }))), 20, "average");
+      equal(calculateSubjectPercentage(20), 100, "percentage");
+    });
+
+    test("empty/invalid grades produce an incomplete result without NaN", () => {
+      equal(calculateWeightedAverage([]), null, "empty average");
+      equal(calculateSubjectPercentage(undefined), null, "empty percentage");
+      equal(getAcademicStatus(subjects, {}), "PENDING", "empty status");
+      equal(getSubjectStatus(21), "pending", "invalid grade status");
+    });
+
+    test("weighted averages update when one grade changes", () => {
+      const weights = [6, 4, 3];
+      const initial = [12, 12, 12];
+      const updated = [8, 12, 12];
+      const firstAverage = calculateWeightedAverage(initial.map((value, index) => ({ value, weight: weights[index] })));
+      const changedAverage = calculateWeightedAverage(updated.map((value, index) => ({ value, weight: weights[index] })));
+      equal(firstAverage, 12, "initial average");
+      equal(changedAverage, 132 / 13, "updated average");
+      equal(calculateSubjectPercentage(updated[0]), 40, "updated subject percent");
+    });
+

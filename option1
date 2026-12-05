@@ -1,0 +1,41 @@
+ <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>UFAR Grade Calculator (20-Point Scale)</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>UFAR Grade Calculator</h1>
+    <p>Simple, clear 20-point scale calculator for UFAR students. Works offline and on GitHub Pages.</p>
+  </header>
+
+  <main class="container">
+    <!-- Feature 1: Simple Average -->
+    <section class="card" id="feature-average"></section>
+
+    <!-- Feature 2: Weighted Average with Coefficients -->
+    <section class="card" id="feature-weighted"></section>
+
+    <!-- Feature 3: What Do I Need in the Final? -->
+    <section class="card" id="feature-final-needed"></section>
+
+    <!-- Feature 4: French Mention (Honors) Checker -->
+    <section class="card" id="feature-mention"></section>
+  </main>
+
+  <footer>
+    <p>UFAR Web Project • Plain HTML, CSS &amp; JavaScript • Pass mark: 10 / 20</p>
+  </footer>
+
+  <!-- Each feature is in its own plain JS file and runs after the HTML above is loaded -->
+  <script src="average.js"></script>
+  <script src="weighted.js"></script>
+  <script src="final-needed.js"></script>
+  <script src="mention.js"></script>
+</body>
+</html>
+  
+        
