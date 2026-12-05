@@ -39,7 +39,7 @@
         failedTests += 1;
         results.insertAdjacentHTML("beforeend", `<li>FAIL: ${name} — ${error.message}</li>`);
       }
-    }
+    }  
 
     const subjects = Array.from({ length: 18 }, (_, index) => ({ id: `subject-${index}`, ects: 1 }));
     const gradeMap = values => Object.fromEntries(subjects.map((subject, index) => [subject.id, values[index]]));
