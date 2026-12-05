@@ -154,6 +154,12 @@
       <aside class="js-fallback" role="alert"><strong>JavaScript is required.</strong> Enable JavaScript in your browser, then reload this page to enter grades and see averages.</aside>
     </noscript>
 
+    <section class="metrics" aria-label="Academic summary">
+      <article class="metric"><div class="metric-label">Annual average</div><div class="metric-value" id="annual-average">—</div><div class="metric-sub" id="annual-caption">Available when all grades are entered</div></article>
+      <article class="metric"><div class="metric-label">ECTS completed</div><div class="metric-value" id="ects-completed">0 / 60</div><div class="metric-sub">Credits from passed subjects</div></article>
+      <article class="metric"><div class="metric-label">Average vs minimum</div><div class="metric-value" id="average-difference">—</div><div class="metric-sub">Current evaluated average compared with 10/20</div></article>
+      <article class="metric"><div class="metric-label">Subject results</div><div class="metric-value" id="subject-counts">0 · 0 · 18</div><div class="metric-sub">Passed · failed · pending</div></article>
+    </section>
 
     <section class="progress-card" aria-label="Grade entry progress">
       <div class="progress-head"><strong>Evaluation progress</strong><span id="progress-label">0 of 18 subjects evaluated</span></div>
@@ -234,6 +240,62 @@
       return { average, evaluatedEcts, coefficient: block.coefficient };
     }
 
+    function getSemesterMetrics(semester) {
+      const blocks = semester.blocks.map(block => ({ block, ...getBlockMetrics(block) }));
+      const evaluatedEcts = blocks.reduce((sum, block) => sum + block.evaluatedEcts, 0);
+      const average = calculateWeightedAverage(blocks.map(block => ({
+        value: block.average,
+        weight: block.evaluatedEcts
+      })));
+
+      return { average, blocks, evaluatedEcts };
+    }
+
+    function getAcademicMetrics() {
+      const semesterMetrics = semesters.map(semester => ({
+        semester,
+        ...getSemesterMetrics(semester)
+      }));
+      const evaluatedEcts = semesterMetrics.reduce((sum, semester) => sum + semester.evaluatedEcts, 0);
+      const average = calculateWeightedAverage(semesterMetrics.map(semester => ({
+        value: semester.average,
+        weight: semester.evaluatedEcts
+      })));
+
+      return { average, evaluatedEcts, semesters: semesterMetrics };
+    }
+
+    function statusFor(subject) {
+      return getSubjectStatus(grades[subject.id]);
+    }
+
+    function renderSemesters() {
+      const root = document.getElementById("semesters");
+      root.innerHTML = semesters.map(semester => {
+        const metrics = getSemesterMetrics(semester);
+        const subjects = semester.blocks.flatMap(block => block.subjects.map(([id, name, ects]) => ({ id, name, ects })));
+        const evaluatedCount = subjects.filter(subject => Number.isFinite(grades[subject.id])).length;
+        const passedCredits = subjects.filter(subject => statusFor(subject) === "pass").reduce((sum, subject) => sum + subject.ects, 0);
+        const totalCoefficient = semester.blocks.reduce((sum, block) => sum + block.coefficient, 0);
+        return `<article class="semester-card" data-semester="${semester.id}">
+          <header class="semester-head"><h3>${semester.title}</h3><div class="semester-average"><strong data-semester-average="${semester.id}">${formatAverage(metrics.average)}</strong><span>weighted average</span></div></header>
+          <div class="semester-meta"><span data-semester-evaluated="${semester.id}">${evaluatedCount} / ${subjects.length} subjects evaluated</span><span data-semester-credits="${semester.id}">${passedCredits} / ${totalCoefficient} ECTS passed</span></div>
+          <div class="blocks">${semester.blocks.map(block => {
+            const blockSubjects = block.subjects.map(([id, name, ects]) => ({ id, name, ects }));
+            const blockMetrics = metrics.blocks.find(item => item.block.id === block.id);
+            return `<section class="block block-${block.style}" data-block="${block.id}"><div class="block-head"><span class="block-title">${block.title}</span><span class="block-average" data-block-average="${block.id}">${formatAverage(blockMetrics.average)} · Coefficient ${block.coefficient} ECTS · ${blockMetrics.evaluatedEcts}/${block.coefficient} ECTS evaluated</span></div>
+              <div class="table-head"><span>Subject</span><span>ECTS</span><span>Grade / 20</span><span>Percent</span></div>
+              ${blockSubjects.map(subject => {
+                const grade = grades[subject.id];
+                const status = statusFor(subject);
+                const percentage = calculateSubjectPercentage(grade);
+                const statusLabel = status === "pass" ? "PASS · meets the 10/20 minimum" : status === "fail" ? "FAIL · needs at least 10/20" : "NOT EVALUATED";
+                return `<div class="subject-row status-${status}" data-subject-row="${subject.id}"><label class="subject-name" for="grade-${subject.id}">${subject.name}</label><span class="subject-coef">${subject.ects} ECTS</span><input class="grade-input" id="grade-${subject.id}" data-subject="${subject.id}" type="number" min="0" max="${MAX_GRADE}" step="0.01" inputmode="decimal" placeholder="—" value="${grade === undefined ? "" : grade}" aria-label="${subject.name} grade from 0 to ${MAX_GRADE}" aria-invalid="false"><span class="subject-percent" data-subject-percentage="${subject.id}">${percentage === null ? "—" : `${format(percentage)}%`}</span><span class="subject-status">${statusLabel}</span></div>`;
+              }).join("")}</section>`;
+          }).join("")}</div></article>`;
+      }).join("");
+    }
+
     function renderSummary() {
       const evaluated = subjectList.filter(subject => Number.isFinite(grades[subject.id]));
       const failed = subjectList.filter(subject => statusFor(subject) === "fail");
@@ -277,6 +339,50 @@
       document.getElementById("storage-warning").style.display = storageAvailable ? "none" : "block";
       document.getElementById("storage-warning").textContent = storageAvailable ? "" : "Browser storage is unavailable. Grades entered in this session may not remain after you close or refresh the page.";
       document.getElementById("save-status").textContent = storageAvailable ? "Saved on this device" : "Saving unavailable";
+    }
+
+    function updateGradeViews() {
+      for (const semester of semesters) {
+        const metrics = getSemesterMetrics(semester);
+        const subjects = semester.blocks.flatMap(block => block.subjects.map(([id, name, ects]) => ({ id, name, ects })));
+        const evaluatedCount = subjects.filter(subject => Number.isFinite(grades[subject.id])).length;
+        const passedCredits = subjects.filter(subject => statusFor(subject) === "pass").reduce((sum, subject) => sum + subject.ects, 0);
+        const totalCoefficient = semester.blocks.reduce((sum, block) => sum + block.coefficient, 0);
+        document.querySelector(`[data-semester-average="${semester.id}"]`).textContent = formatAverage(metrics.average);
+        document.querySelector(`[data-semester-evaluated="${semester.id}"]`).textContent = `${evaluatedCount} / ${subjects.length} subjects evaluated`;
+        document.querySelector(`[data-semester-credits="${semester.id}"]`).textContent = `${passedCredits} / ${totalCoefficient} ECTS passed`;
+
+        for (const blockMetrics of metrics.blocks) {
+          const { block } = blockMetrics;
+          document.querySelector(`[data-block-average="${block.id}"]`).textContent = `${formatAverage(blockMetrics.average)} · Coefficient ${block.coefficient} ECTS · ${blockMetrics.evaluatedEcts}/${block.coefficient} ECTS evaluated`;
+        }
+      }
+
+      for (const subject of subjectList) {
+        const row = document.querySelector(`[data-subject-row="${subject.id}"]`);
+        const status = statusFor(subject);
+        const percentage = calculateSubjectPercentage(grades[subject.id]);
+        const statusLabel = status === "pass" ? "PASS · meets the 10/20 minimum" : status === "fail" ? "FAIL · needs at least 10/20" : "NOT EVALUATED";
+        row.className = `subject-row status-${status}`;
+        row.querySelector(".subject-percent").textContent = percentage === null ? "—" : `${format(percentage)}%`;
+        row.querySelector(".subject-status").textContent = statusLabel;
+      }
+      renderSummary();
+    }
+
+    function render() {
+      renderSemesters();
+      updateGradeViews();
+    }
+
+    function persist() {
+      try {
+        localStorage.setItem(storageKey, JSON.stringify(grades));
+        storageAvailable = true;
+      } catch (error) {
+        storageAvailable = false;
+      }
+      updateGradeViews();
     }
 
     document.getElementById("semesters").addEventListener("input", event => {
