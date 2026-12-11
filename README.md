@@ -15,7 +15,7 @@ Install a compatible .NET SDK, then run:
 
 bash
 dotnet run --project GradeCalculator.csproj
-Open http://localhost:5080 in your browser.
+Open https://anisahakyan2008.github.io/UfarGradCalculator/ in your browser.
 
 Calculation Rules
 Semester and block averages are weighted by ECTS credits.
