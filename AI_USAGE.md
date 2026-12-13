@@ -74,6 +74,18 @@ This is an AI-assisted project, Ai helped to write the codes however the fixes a
    - Result: used the template, then ran the test cases ourselves and filled in the real results
 
 ### Natali Asatryan
-1. "Prompt text here"
-   - Purpose: ...
-   - Result: ...
+1. "Why does my grade calculator show NaN when a field is empty?"
+   - Purpose: fix a bug in the calculation
+   - Result : added a check for empty values in grade-calculations.js
+     
+     2. "What test cases should I write for a function that calculates a weighted average?"
+   - Purpose: decide what to test
+   - Result: added tests for 0, 10 and 20 and for empty input
+
+3. "How do I delete a file from GitHub on my phone?"
+   - Purpose:remove unused files from the main branch
+   - Result:deleted the files in a separate commit
+     
+4. "Explain this README format and how to write markdown headings and lists"
+   - Purpose: format the .md files correctly
+   - Result: rewrote the file with # headings and - lists
