@@ -19,9 +19,36 @@ This is an AI-assisted project, Ai helped to write the codes however the fixes a
 ## Prompts by Team Member
 
 ### Ani Sahakyan
-1. "Prompt text here"
-   - Purpose: ...
-   - Result: ...
+**AI assistant:** GitHub Copilot in Microsoft Visual Studio
+**Tool** GPT-6
+
+1. **"How do I create a new branch in Git?"**
+   - **Purpose:** Understand how to create a separate branch to work on project changes without modifying the main branch.
+   - **Result:** Learned how to create and switch to a new branch using `git switch -c`, and how to push the branch to GitHub.
+
+2. **"How should I invite my groupmates to collaborate on our GitHub project?"**
+   - **Purpose:** Understand how to organize teamwork and allow other members to contribute to the repository.
+   - **Result:** Learned how to invite collaborators and organize contributions using separate branches and Pull Requests.
+
+3. **"Can you review the structure of my project and identify possible improvements in its organization and code readability?"**
+   - **Purpose:** Evaluate the existing project structure and identify opportunities to improve maintainability, organization, and code quality.
+   - **Result:** Received suggestions for improving code organization, separating responsibilities, and making the project easier to understand and maintain.
+
+4. **"I noticed that the percentage displayed for individual subjects does not seem correct. Can you help me identify the issue in my calculation logic without changing the entire implementation?"**
+   - **Purpose:** Investigate a calculation inconsistency while preserving the existing project architecture and identifying the source of the problem.
+   - **Result:** Analyzed the distinction between individual subject results, block-level calculations, and the overall ECTS-weighted average. Identified the need to calculate each percentage using the appropriate denominator.
+
+5. **"Can you help me improve the clarity and professionalism of my project documentation without changing its technical meaning?"**
+   - **Purpose:** Polish the documentation to make the project's functionality, requirements, and implementation decisions easier for other developers and lecturers to understand.
+   - **Result:** Improved explanations, terminology, sentence structure, and overall consistency while preserving the original technical information.
+
+6. **"Can you help me design meaningful test cases for my application, including normal scenarios and boundary conditions?"**
+   - **Purpose:** Develop a more systematic testing approach instead of relying only on checking whether the application works with ordinary inputs.
+   - **Result:** Identified relevant test scenarios for grade calculations, ECTS weighting, passing conditions, missing values, and data persistence.
+
+7. **"Can you explain the possible consequences of changing this part of the code and whether it could affect other calculations?"**
+   - **Purpose:** Understand dependencies between different components before modifying the implementation.
+   - **Result:** Used the explanations to evaluate potential side effects and make more informed decisions when modifying the project.
 
 ### Mery Mkrtchyan
 **Tool:** Claude (Anthropic)
