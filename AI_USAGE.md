@@ -73,7 +73,7 @@ This is an AI-assisted project, Ai helped to write the codes however the fixes a
    - Purpose:create a TESTING.md template based on the real app behavior
    - Result: used the template, then ran the test cases ourselves and filled in the real results
 
-### Asatryan
+### Natali Asatryan
 1. "Prompt text here"
    - Purpose: ...
    - Result: ...
