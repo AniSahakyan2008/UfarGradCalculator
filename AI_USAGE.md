@@ -74,8 +74,7 @@ This is an AI-assisted project, Ai helped to write the codes however the fixes a
    - Result: used the template, then ran the test cases ourselves and filled in the real results
 
 ### Natali Asatryan
-
-1. "Why does my grade calculator show NaN when a field is empty?"
+  1."Why does my grade calculator show NaN when a field is empty?"
    - **Purpose:** fix a bug in the calculation
    - **Result:** added a check for empty values in grade-calculations.js
      
