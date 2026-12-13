@@ -82,7 +82,7 @@ This is an AI-assisted project, Ai helped to write the codes however the fixes a
    - **Purpose:** decide what to test
    - **Result:** added tests for 0, 10 and 20 and for empty input
      
-     3. "How do I delete a file from GitHub on my phone?"
+   3.  "How do I delete a file from GitHub on my phone?"
    - **Purpose:** remove unused files from the main branch
    - **Result:** deleted the files in a separate commit
      
