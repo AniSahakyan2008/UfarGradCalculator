@@ -1,5 +1,5 @@
 var builder = WebApplication.CreateBuilder(args);
-builder.WebHost.UseUrls("http://localhost:5080");
+builder.WebHost.UseUrls("https://anisahakyan2008.github.io/UfarGradCalculator/");
 
 var app = builder.Build();
 app.UseDefaultFiles();
